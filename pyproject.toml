@@ -1,0 +1,16 @@
+[project]
+name = "blindspot"
+version = "0.1.0"
+description = "Which planets do transit searches miss in TESS data?"
+requires-python = ">=3.12,<3.14"
+dependencies = ["numpy", "scipy", "numba", "astropy", "torch", "certifi"]
+
+[project.optional-dependencies]
+dev = ["pytest", "batman-package", "matplotlib"]
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["blindspot"]

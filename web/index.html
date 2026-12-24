@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Слепая зона: какие планеты не замечает машина</title>
+  <meta name="description" content="Спрячьте планету в настоящих данных телескопа TESS и посмотрите, заметят ли её классические алгоритмы и нейросеть.">
+  <meta name="theme-color" content="#dce4e4">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%2323264f'/%3E%3Ccircle cx='21' cy='13' r='4' fill='%23dce4e4'/%3E%3C/svg%3E">
+</head>
+<body>
+  <header class="top">
+    <a class="mark" href="#lab" data-t="name"></a>
+    <nav aria-label="Разделы">
+      <a href="#map" data-t="navMap"></a><a href="#game" data-t="navGame"></a><a href="#real" data-t="navReal"></a><a href="#how" data-t="navHow"></a>
+    </nav>
+    <button id="lang" type="button"></button>
+  </header>
+
+  <main>
+    <section id="lab">
+      <div class="lab-head">
+        <h1 data-t="h1"></h1>
+        <p class="lede" data-t="lede"></p>
+      </div>
+      <canvas id="disc" role="img"></canvas>
+      <form id="controls" onsubmit="return false">
+        <label class="ctl"><span data-t="radius"></span><output id="rpOut"></output>
+          <input id="rp" type="range" min="0" max="1" step="0.001"></label>
+        <label class="ctl"><span data-t="period"></span><output id="perOut"></output>
+          <input id="per" type="range" min="0" max="1" step="0.001"></label>
+        <label class="ctl"><span data-t="star"></span><select id="star"></select></label>
+        <button id="shuffle" type="button" data-t="shuffle"></button>
+      </form>
+      <figure class="strip">
+        <canvas id="curve" tabindex="0" role="img"></canvas>
+        <div id="lanes"></div>
+        <figcaption><p id="labCaption" aria-live="polite"></p><p id="starNote" class="note"></p></figcaption>
+      </figure>
+    </section>
+
+    <section id="map">
+      <div class="col">
+        <h2 data-t="mapH"></h2>
+        <p data-t="mapP"></p>
+      </div>
+      <div class="filters">
+        <fieldset id="mapMethod"><legend data-t="mapMethod"></legend></fieldset>
+        <fieldset id="mapFar"><legend data-t="mapFar"></legend></fieldset>
+      </div>
+      <div class="map-grid">
+        <figure><div id="heat"></div><div id="heatKey" class="key"></div></figure>
+        <figure class="bytr"><h3 data-t="byTransits"></h3><div id="byTransits"></div></figure>
+      </div>
+      <div class="col finding" id="finding"></div>
+      <details class="table"><summary data-t="asTable"></summary><div id="heatTable"></div></details>
+    </section>
+
+    <section id="game">
+      <div class="col">
+        <h2 data-t="gameH"></h2>
+        <p data-t="gameP"></p>
+      </div>
+      <div id="gameBox"></div>
+    </section>
+
+    <section id="real">
+      <div class="col">
+        <h2 data-t="realH"></h2>
+        <p id="realP"></p>
+      </div>
+      <figure><div id="realPlot"></div><div id="realKey" class="key"></div></figure>
+      <details class="table"><summary data-t="asTable"></summary><div id="realTable"></div></details>
+      <div class="col" id="hunt"></div>
+    </section>
+
+    <section id="how">
+      <div class="col">
+        <h2 data-t="howH"></h2>
+        <div id="howBody"></div>
+      </div>
+    </section>
+  </main>
+  <footer id="foot"></footer>
+  <div id="tip" role="status" hidden></div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
