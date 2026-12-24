@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 390" width="860" height="390" role="img" aria-label="Качество сети на проверочных звёздах по ходу обучения, три фолда">
+<style>text{font:15px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;fill:#565c7e}.s{fill:#23264f;font-weight:600}</style>
+<rect width="860" height="390" rx="6" fill="#f5f8f8"/>
+<line x1="64" x2="710" y1="291.7" y2="291.7" stroke="#c3cdd0"/><text x="54" y="296.7" text-anchor="end">0,84</text>
+<line x1="64" x2="710" y1="207.1" y2="207.1" stroke="#c3cdd0"/><text x="54" y="212.1" text-anchor="end">0,86</text>
+<line x1="64" x2="710" y1="122.6" y2="122.6" stroke="#c3cdd0"/><text x="54" y="127.6" text-anchor="end">0,88</text>
+<line x1="64" x2="710" y1="38.0" y2="38.0" stroke="#c3cdd0"/><text x="54" y="43.0" text-anchor="end">0,90</text>
+<text x="64.0" y="358" text-anchor="middle">0</text>
+<text x="167.4" y="358" text-anchor="middle">20</text>
+<text x="270.7" y="358" text-anchor="middle">40</text>
+<text x="374.1" y="358" text-anchor="middle">60</text>
+<text x="477.4" y="358" text-anchor="middle">80</text>
+<text x="580.8" y="358" text-anchor="middle">100</text>
+<text x="684.2" y="358" text-anchor="middle">120</text>
+<text x="387" y="380" text-anchor="middle">Показано примеров, тысяч</text>
+<text class="s" x="64" y="24">ROC AUC</text>
+<polyline points="116.9,278.4 169.8,215.9 222.8,101.1 275.7,88.9 328.6,76.9 381.5,89.3 434.4,71.2 487.4,63.0 540.3,65.5 593.2,71.0 646.1,70.6 699.0,71.5" fill="none" stroke="#3355d1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="487.4" cy="63.0" r="5.5" fill="#3355d1" stroke="#f5f8f8" stroke-width="2"/><text class="s" x="713.0" y="76.5">Фолд 0: 0,894</text>
+<polyline points="116.9,301.2 169.8,169.3 222.8,193.5 275.7,159.2 328.6,157.1 381.5,162.6 434.4,157.4 487.4,154.2 540.3,145.6 593.2,142.3 646.1,146.3 699.0,142.7" fill="none" stroke="#23264f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="593.2" cy="142.3" r="5.5" fill="#23264f" stroke="#f5f8f8" stroke-width="2"/><text class="s" x="713.0" y="147.7">Фолд 1: 0,875</text>
+<polyline points="116.9,235.1 169.8,188.8 222.8,132.6 275.7,108.5 328.6,120.6 381.5,123.5 434.4,111.2 487.4,107.6 540.3,107.8 593.2,120.6 646.1,117.4 699.0,112.8" fill="none" stroke="#7384d6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="487.4" cy="107.6" r="5.5" fill="#7384d6" stroke="#f5f8f8" stroke-width="2"/><text class="s" x="713.0" y="117.8">Фолд 2: 0,884</text>
+</svg>
