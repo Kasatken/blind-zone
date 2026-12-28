@@ -67,7 +67,7 @@ def two_eclipses(x):
 
 # Looked at by hand; the automatic checks alone do not settle these.
 REVIEWED = {
-    29986808: dict(period=2.12, phase=0.51, first=0.0041, second=0.0022, ctoi=True, pixels="star"),      # blindspot.vet: 12 sectors of pixels
+    29986808: dict(period=2.12, phase=0.51, first=0.0041, second=0.0022, ctoi=True, pixels="star", shape="binary"),      # blindspot.vet, 12 sectors of pixels; blindspot.shapenet
     # not this star: blindspot.triple traced the missing light to a faint neighbour 37 arcsec away
     382437243: dict(period=10.4692, phase=0.585, first=0.0019, second=0.0017, ctoi=False, source=382437252),
 }

@@ -9,8 +9,9 @@ export interface RealObject {
   tic: number; toi: string; role: "planet" | "false_positive"; period: number; radius: number; transits: number;
   far: Record<Method, number>; ok: Record<Method, boolean>;
   pixels?: "star" | "neighbour" | "unclear"; // second stage: who fades in the images, the star or something next to it
+  shape?: "planet" | "binary" | "unclear"; // third stage: whose dip has this shape
 }
-export interface Signal { review: { period: number; phase: number; first: number; second: number; ctoi: boolean; source?: number; pixels?: "star" } | null; tic: number; sector: number; day: number; hours: number; depth: number; radius: number; period: number; far: number; tmag: number; note: "gap" | "synchronous" | "binary" | "neighbour" | "open" | "disturbed" }
+export interface Signal { review: { period: number; phase: number; first: number; second: number; ctoi: boolean; source?: number; pixels?: "star"; shape?: "binary" } | null; tic: number; sector: number; day: number; hours: number; depth: number; radius: number; period: number; far: number; tmag: number; note: "gap" | "synchronous" | "binary" | "neighbour" | "open" | "disturbed" }
 export type MapKey = Method | "both"; // both: network and classics sharing one false-alarm budget
 export interface Head { both: number; bothGain: [number, number]; net: number; classic: number; netCi: [number, number]; classicCi: [number, number]; diff: number; diffCi: [number, number] }
 export interface Site {

@@ -28,7 +28,8 @@
    "first": 0.0041,
    "second": 0.0022,
    "ctoi": true,
-   "pixels": "star"
+   "pixels": "star",
+   "shape": "binary"
   },
   "tic": 29986808,
   "sector": 1,
