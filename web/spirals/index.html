@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Исчезающие спирали: сколько галактик машина не узнаёт издалека</title>
+<meta name="description" content="Отодвигайте настоящую галактику и смотрите, когда нейросеть перестаёт видеть в ней спираль. Всё считается в браузере.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23dce4e4'/%3E%3Cpath d='M16 16c2-3 7-2 7 3s-6 8-11 6M16 16c-2 3-7 2-7-3s6-8 11-6' fill='none' stroke='%2323264f' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#dce4e4">
+</head>
+<body>
+<header class="top">
+  <a class="name" href="../" data-t="home">Слепая зона</a>
+  <nav aria-label="Разделы" data-t-label="nav">
+    <a href="#try" aria-current="page" data-t="navName">Спирали</a>
+    <a href="#lost" data-t="navLost">Потери</a>
+    <a href="#fix" data-t="navFix">Поправка</a>
+    <a href="#people" data-t="navPeople">Люди</a>
+    <a href="#how" data-t="navHow">Как это сделано</a>
+  </nav>
+  <button id="lang" type="button">English</button>
+</header>
+<main>
+  <section id="try">
+    <div class="say">
+      <h1 data-t="h1">Отодвиньте галактику, пока спираль не исчезнет</h1>
+      <p data-t="lede">Это настоящие снимки неба. Чем дальше галактика, тем мельче она на снимке: рукава сливаются в пятно, а зерно становится крупнее. Две нейросети прямо в браузере отвечают, видят ли они спираль.</p>
+      <div id="answers" aria-live="polite"></div>
+    </div>
+    <figure class="plate">
+      <canvas id="plate" width="128" height="128" role="img"></canvas>
+      <figcaption id="caption"></figcaption>
+    </figure>
+    <div class="track">
+      <label for="far" class="trackHead"><span data-t="far">Во сколько раз дальше</span><output id="farOut" for="far"></output></label>
+      <div class="strip"><canvas id="strip" aria-hidden="true"></canvas><input id="far" type="range" min="0" max="1" step="0.005" value="0"></div>
+      <div id="dots"></div>
+    </div>
+    <div class="tools">
+      <fieldset><legend data-t="pick">Галактика</legend><div id="pick"></div></fieldset>
+      <label for="dim" class="dim"><span data-t="dim">Шум снимка</span><output id="dimOut" for="dim"></output><input id="dim" type="range" min="1" max="6" step="0.5" value="1"></label>
+      <button id="again" type="button" data-t="again">Снять ещё раз</button>
+    </div>
+  </section>
+
+  <section id="lost">
+    <h2 data-t="lostH">Сколько спиралей теряет машина</h2>
+    <div class="prose" id="lostP"></div>
+    <figure class="chart"><div class="chartTitle" data-t="lostT">Доля спиралей, которые сеть узнаёт</div><div id="lostPlot"></div><div class="axis" data-t="axisFar">Во сколько раз дальше галактика</div></figure>
+    <details><summary data-t="table">Показать таблицей</summary><div class="scroll" id="lostTable"></div></details>
+  </section>
+
+  <section id="fix">
+    <h2 data-t="fixH">Можно ли исправить подсчёт</h2>
+    <div class="prose" id="fixP"></div>
+    <div class="choose">
+      <fieldset><legend data-t="trueShare">Спиралей на самом деле</legend><div id="share"></div></fieldset>
+      <fieldset><legend data-t="whichNet">Кто считает</legend><div id="who"></div></fieldset>
+    </div>
+    <figure class="chart"><div class="chartTitle" data-t="fixT">Доля спиралей среди 1000 галактик</div><div id="fixPlot"></div><div class="axis" data-t="axisFar">Во сколько раз дальше галактика</div></figure>
+    <details><summary data-t="table">Показать таблицей</summary><div class="scroll" id="fixTable"></div></details>
+    <div class="prose" id="stressP"></div>
+  </section>
+
+  <section id="people">
+    <h2 data-t="peopleH">Люди теряют их тоже</h2>
+    <div class="prose" id="peopleP"></div>
+    <figure class="chart"><div class="chartTitle" data-t="peopleT">Доля галактик, в которых волонтёры увидели спираль</div><div id="peoplePlot"></div><div class="axis" data-t="axisSharp">Чёткость снимка: сколько звёздных пятен помещается в радиус галактики</div></figure>
+    <details><summary data-t="table">Показать таблицей</summary><div class="scroll" id="peopleTable"></div></details>
+  </section>
+
+  <section id="how">
+    <h2 data-t="howH">Как это сделано</h2>
+    <div class="prose" id="howP"></div>
+  </section>
+</main>
+<footer id="credits"></footer>
+<div id="tip" role="status" hidden></div>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

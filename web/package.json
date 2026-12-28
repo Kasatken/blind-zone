@@ -6,7 +6,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run && node --test test/spirals.check.mjs"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",

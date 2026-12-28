@@ -7,7 +7,7 @@ export const locale = () => (lang === "ru" ? "ru-RU" : "en-GB");
 export const num = (v: number, d = 0) => v.toLocaleString(locale(), { maximumFractionDigits: d, minimumFractionDigits: d }).replace("-", "−");
 
 const ru = {
-  name: "Слепая зона", navMap: "Карта", navGame: "Вы против машины", navReal: "Настоящие планеты", navHow: "Как это сделано",
+  name: "Слепая зона", navMap: "Карта", navGame: "Вы против машины", navReal: "Настоящие планеты", navHow: "Как это сделано", navSpirals: "Спирали",
   title: "Слепая зона: какие планеты не замечает машина",
   h1: "Спрячьте планету от машины",
   lede: "Кривая ниже — настоящий свет звезды, записанный телескопом TESS. Добавьте к ней планету и посмотрите, заметят ли её два классических алгоритма и нейросеть. Всё считается в вашем браузере.",
@@ -37,11 +37,14 @@ const ru = {
   realP: "Синтетика удобна, но проверять надо на небе. Вот {n} звёзд, у которых известные планеты прошли по диску именно в эти 27 дней. Ни одну из них сеть не видела при обучении.",
   realAxisX: "Год на планете, суток", realAxisY: "Радиус, радиусов Земли", realBoth: "нашли и сеть, и классика", realNet: "только сеть", realCl: "только классика", realNo: "не нашёл никто",
   huntH: "Сигналы у звёзд без известных планет", howH: "Как это сделано",
+  nextH: "Вторая часть: исчезающие спирали",
+  nextP: "С галактиками происходит то же, что с планетами: чем они дальше, тем хуже машина узнаёт в них спираль. Мы отодвигаем настоящие галактики, смотрим, когда сеть сдаётся, и проверяем, можно ли исправить подсчёт.",
+  nextGo: "Отодвинуть галактику",
   foot: "Данные: TESS-SPOC, архив MAST (STScI); каталог кандидатов TOI, NASA Exoplanet Archive; каталог затменных двойных TESS (Prša и др., 2022). Проект учебный и не связан с NASA.",
   loadErr: "Не удалось загрузить данные. Проверьте соединение и обновите страницу.",
 };
 const en: typeof ru = {
-  name: "Blind Spot", navMap: "The map", navGame: "You vs the machine", navReal: "Real planets", navHow: "How it works",
+  name: "Blind Spot", navMap: "The map", navGame: "You vs the machine", navReal: "Real planets", navHow: "How it works", navSpirals: "Spirals",
   title: "Blind Spot: the planets a machine can't see",
   h1: "Hide a planet from the machine",
   lede: "The curve below is the real light of a star, recorded by the TESS telescope. Add a planet to it and see whether two classical algorithms and a neural network notice. Everything runs in your browser.",
@@ -71,6 +74,9 @@ const en: typeof ru = {
   realP: "Synthetic planets are convenient, but the sky is the test. Here are {n} stars whose known planets crossed the disc during these very 27 days. The network saw none of them in training.",
   realAxisX: "Length of year, days", realAxisY: "Radius, Earth radii", realBoth: "found by both", realNet: "network only", realCl: "classics only", realNo: "missed by all",
   huntH: "Signals around stars with no known planets", howH: "How it works",
+  nextH: "Part two: vanishing spirals",
+  nextP: "What happens to planets happens to galaxies: the farther they are, the worse a machine recognises a spiral. We push real galaxies away, watch when the network gives up, and test whether the count can be repaired.",
+  nextGo: "Push a galaxy away",
   foot: "Data: TESS-SPOC light curves, MAST archive (STScI); TESS Objects of Interest, NASA Exoplanet Archive; TESS eclipsing binary catalogue (Prša et al. 2022). A learning project, not affiliated with NASA.",
   loadErr: "The data did not load. Check your connection and reload the page.",
 };
