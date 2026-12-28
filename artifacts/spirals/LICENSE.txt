@@ -1,0 +1,4 @@
+Galaxy pictures (Sloan Digital Sky Survey) and network weights in this folder are derived from the Galaxy Zoo 2
+dataset by Mike Walmsley and the Galaxy Zoo volunteers: https://huggingface.co/datasets/mwalmsley/gz2
+Licence: CC BY-NC-SA 4.0, https://creativecommons.org/licenses/by-nc-sa/4.0/
+Changes: cropped, turned to grey, scaled to 128 x 128 pixels; two networks trained on the result.

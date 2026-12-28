@@ -1,6 +1,7 @@
 .venv/
 /data/
 /cache/
+/spirals/data/
 __pycache__/
 .pytest_cache/
 node_modules/

@@ -1,0 +1,104 @@
+{
+ "pictures": 15208,
+ "parameters": 338065,
+ "log": [
+  {
+   "epoch": 1,
+   "loss": 0.4811,
+   "as is": 0.9673,
+   "sharpness 4.0": 0.9348,
+   "sharpness 2.5": 0.8895
+  },
+  {
+   "epoch": 2,
+   "loss": 0.4301,
+   "as is": 0.9609,
+   "sharpness 4.0": 0.9334,
+   "sharpness 2.5": 0.8919
+  },
+  {
+   "epoch": 3,
+   "loss": 0.4274,
+   "as is": 0.9607,
+   "sharpness 4.0": 0.935,
+   "sharpness 2.5": 0.8979
+  },
+  {
+   "epoch": 4,
+   "loss": 0.425,
+   "as is": 0.9608,
+   "sharpness 4.0": 0.9355,
+   "sharpness 2.5": 0.898
+  },
+  {
+   "epoch": 5,
+   "loss": 0.4213,
+   "as is": 0.9605,
+   "sharpness 4.0": 0.9363,
+   "sharpness 2.5": 0.8987
+  },
+  {
+   "epoch": 6,
+   "loss": 0.4212,
+   "as is": 0.9613,
+   "sharpness 4.0": 0.9374,
+   "sharpness 2.5": 0.9018
+  },
+  {
+   "epoch": 7,
+   "loss": 0.4198,
+   "as is": 0.9626,
+   "sharpness 4.0": 0.9381,
+   "sharpness 2.5": 0.9028
+  },
+  {
+   "epoch": 8,
+   "loss": 0.4154,
+   "as is": 0.9637,
+   "sharpness 4.0": 0.9388,
+   "sharpness 2.5": 0.9035
+  },
+  {
+   "epoch": 9,
+   "loss": 0.4153,
+   "as is": 0.9644,
+   "sharpness 4.0": 0.94,
+   "sharpness 2.5": 0.9048
+  },
+  {
+   "epoch": 10,
+   "loss": 0.4083,
+   "as is": 0.9658,
+   "sharpness 4.0": 0.941,
+   "sharpness 2.5": 0.9048
+  },
+  {
+   "epoch": 11,
+   "loss": 0.4077,
+   "as is": 0.9666,
+   "sharpness 4.0": 0.9416,
+   "sharpness 2.5": 0.9045
+  },
+  {
+   "epoch": 12,
+   "loss": 0.4055,
+   "as is": 0.9669,
+   "sharpness 4.0": 0.9424,
+   "sharpness 2.5": 0.9054
+  },
+  {
+   "epoch": 13,
+   "loss": 0.4057,
+   "as is": 0.9676,
+   "sharpness 4.0": 0.9428,
+   "sharpness 2.5": 0.906
+  },
+  {
+   "epoch": 14,
+   "loss": 0.4061,
+   "as is": 0.9679,
+   "sharpness 4.0": 0.9429,
+   "sharpness 2.5": 0.9064
+  }
+ ]
+}
