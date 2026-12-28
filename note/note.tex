@@ -1,0 +1,71 @@
+% AAS Research Note, AASTeX v7.0.1
+\documentclass{aastex701}
+
+\begin{document}
+
+\title{The Eclipsing Binary Gaia DR3 5288119487531311232 Has a Period of 10.47 Days, Not 3.29 Days}
+
+\author{Eugene Kasatkin}
+\affiliation{Independent researcher, Moscow, Russia}
+\email{[email]}
+
+\begin{abstract}
+Gaia DR3 and the International Variable Star Index list the eclipsing binary Gaia DR3 5288119487531311232 (TIC 382437252, $G=16.7$) with a period of 3.28785 days. I show that this period is wrong. The TESS light curves of a bright star $37''$ away contain diluted eclipses of this binary. In data from 43 sectors, taken between 2018 and 2026, I measured the times of 138 eclipses. They give a period of $10.469214\pm0.000012$ days. The orbit is eccentric, with the second eclipse at phase 0.585. TESS shows no eclipses at 3.28785 days. The four faint Gaia DR3 measurements on which the old period rests all agree with the eclipse profile seen by TESS.
+\end{abstract}
+
+\keywords{Eclipsing binary stars (444) --- Orbital elements (1177) --- Photometry (1234)}
+
+\section{Introduction}
+
+Gaia DR3 contains more than two million eclipsing binary candidates \citep{Mowlavi2023}. Gaia observes each star at a few dozen scattered moments, so a wide binary with short eclipses may be caught in eclipse only a few times, and its period can come out wrong. \citet{Kostov2025} used TESS to correct the periods of 2065 known binaries. The star discussed here is not in their catalog.
+
+I came across it while examining periodic dips of 0.2\% in the TESS light curve of TIC 382437243 ($T=11.3$). The dips come from a faint neighbor, the known binary Gaia DR3 5288119487531311232. Both Gaia DR3 and the International Variable Star Index \citep[VSX;][]{Watson2006} give it a period of 3.28785 days.
+
+\section{Data and Analysis}
+
+I used the TESS \citep{Ricker2014} light curves of TIC 382437243 from TESS-SPOC \citep[sectors 1--13 and 27--39;][]{Caldwell2020} and QLP \citep[17 sectors from 61 to 98;][]{Huang2020}, averaged to 30 minutes. Each eclipse was fitted with a fixed profile \citep{Mikulasek2015} on a parabolic baseline.
+
+To locate the source, I subtracted the in-eclipse images from the out-of-eclipse ones in sectors 1--4 and 13. The missing light lies $0.5''$--$6.0''$ from the binary and $37''$--$39''$ from the bright star. The nearest other star of similar brightness ($G=16.0$) is $20''$ from the binary.
+
+\section{Results}
+
+The 138 eclipse times, 70 of one kind and 68 of the other, follow a linear ephemeris:
+\begin{equation}
+T(\mathrm{BJD_{TDB}}) = 2459883.0317(11) + 10.469214(12)\,E .
+\end{equation}
+The second eclipse occurs at phase 0.585, which requires an eccentricity of at least about 0.13. The two kinds of eclipse, fitted separately, give 10.469199(15) and 10.469238(20) days. Their depths differ by only $1.6\sigma$, so it is not certain which one is primary.
+
+Three tests support this period. First, a box least-squares search without any prior period, run separately on sectors 1--13, 27--39 and 61--98, returned 10.474, 10.469 and 10.471 days as the strongest signals. Second, the data folded with 3.28785 days show no eclipses (Figure \ref{fig}b). Third, I compared the ephemeris with the Gaia DR3 epoch photometry, which resolves the binary from its neighbors and was taken before TESS was launched. Of 65 measurements, four are faint. All four fall inside the predicted eclipses and match the TESS profile after a single scaling for dilution (Figures \ref{fig}c and \ref{fig}d). None of 200,000 random ephemerides with periods of 9--12 days fits the Gaia data as well.
+
+Half this period is excluded because there is no dip midway between the first eclipses ($-42\pm36$ ppm, against a depth of 1970 ppm). Twice this period would require four eclipses per orbit.
+
+\section{Discussion}
+
+The Gaia DR3 period rests on four measurements, and one of them lies 9 hours from the eclipse that this period predicts. Gaia DR4 classifies the star as an eclipsing binary, but I did not find it in the DR4 tables of eclipsing binaries and two-body orbits. The case shows that light curves of bright stars can be used to check the periods of faint binaries next to them.
+
+\begin{figure}
+\plotone{figure.pdf}
+\caption{(a) TESS light curve of TIC 382437243, folded with the new period; points are means in 0.0025 of phase. (b) The same data folded with the Gaia DR3 period. (c), (d) Gaia DR3 photometry of the binary (circles) and the mean TESS eclipse profiles (lines, with $1\sigma$ bands), multiplied by one common factor to undo the dilution. The plotting code was written with Claude (Anthropic); the data behind the figure are available.\label{fig}}
+\end{figure}
+
+\begin{acknowledgments}
+This work uses data from the TESS mission, funded by NASA, obtained from MAST: TESS-SPOC (\dataset[doi:10.17909/t9-wpz1-8s54]{https://doi.org/10.17909/t9-wpz1-8s54}) and QLP (\dataset[doi:10.17909/t9-r086-e880]{https://doi.org/10.17909/t9-r086-e880}). It also uses data from the ESA mission Gaia, processed by the Gaia Data Processing and Analysis Consortium, and the VSX database, operated at AAVSO. The code is available at \url{https://github.com/Kasatken/blind-zone}.
+\end{acknowledgments}
+
+\software{Astropy \citep{Astropy2022}, NumPy, SciPy, Matplotlib}
+
+\section*{AI disclosure}
+AI tools were used to write the analysis code, to search the catalogs, and to draft the text of this manuscript. The tool used was Claude (Anthropic). I have read and checked the text and the results. Responsibility for the final manuscript lies entirely with me.
+
+\begin{thebibliography}{}
+\bibitem[{{Astropy Collaboration} {et~al.}(2022)}]{Astropy2022} {Astropy Collaboration}, Price-Whelan, A.~M., Lim, P.~L., {et~al.} 2022, \apj, 935, 167, \doi{10.3847/1538-4357/ac7c74}
+\bibitem[{Caldwell {et~al.}(2020)}]{Caldwell2020} Caldwell, D.~A., Tenenbaum, P., Twicken, J.~D., {et~al.} 2020, RNAAS, 4, 201, \doi{10.3847/2515-5172/abc9b3}
+\bibitem[{Huang {et~al.}(2020)}]{Huang2020} Huang, C.~X., Vanderburg, A., P\'al, A., {et~al.} 2020, RNAAS, 4, 204, \doi{10.3847/2515-5172/abca2e}
+\bibitem[{Kostov {et~al.}(2025)}]{Kostov2025} Kostov, V.~B., Powell, B.~P., Fornear, A.~U., {et~al.} 2025, \apjs, 279, 50, \doi{10.3847/1538-4365/ade2d8}
+\bibitem[{Mikul\'a\v{s}ek(2015)}]{Mikulasek2015} Mikul\'a\v{s}ek, Z. 2015, \aap, 584, A8, \doi{10.1051/0004-6361/201425244}
+\bibitem[{Mowlavi {et~al.}(2023)}]{Mowlavi2023} Mowlavi, N., Holl, B., Lecoeur-Ta\"ibi, I., {et~al.} 2023, \aap, 674, A16, \doi{10.1051/0004-6361/202245330}
+\bibitem[{Ricker {et~al.}(2014)}]{Ricker2014} Ricker, G.~R., Winn, J.~N., Vanderspek, R., {et~al.} 2014, JATIS, 1, 014003, \doi{10.1117/1.JATIS.1.1.014003}
+\bibitem[{Watson {et~al.}(2006)}]{Watson2006} Watson, C.~L., Henden, A.~A., \& Price, A. 2006, SASS, 25, 47
+\end{thebibliography}
+
+\end{document}
