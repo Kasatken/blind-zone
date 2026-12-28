@@ -67,8 +67,9 @@ def two_eclipses(x):
 
 # Looked at by hand; the automatic checks alone do not settle these.
 REVIEWED = {
-    29986808: dict(period=2.12, phase=0.51, first=0.0041, second=0.0022, ctoi=True),
-    382437243: dict(period=10.55, phase=0.41, first=0.0024, second=0.0015, ctoi=False),
+    29986808: dict(period=2.12, phase=0.51, first=0.0041, second=0.0022, ctoi=True, pixels="star"),      # blindspot.vet: 12 sectors of pixels
+    # not this star: blindspot.triple traced the missing light to a faint neighbour 37 arcsec away
+    382437243: dict(period=10.4692, phase=0.585, first=0.0019, second=0.0017, ctoi=False, source=382437252),
 }
 
 
@@ -102,7 +103,7 @@ def main(folds, limit=0.01):
             note = "gap" if edge else "synchronous" if sync > 8 else "disturbed" if disturbed else "binary" if radius > 20 else "open"
             second = two_eclipses(x) if note == "open" else None
             if second or int(stars.tic[i]) in REVIEWED:
-                note = "binary"
+                note = "neighbour" if REVIEWED.get(int(stars.tic[i]), {}).get("source") else "binary"
             rows.append(dict(index=i, orbit=[round(v, 3) for v in second] if second else None,
                              review=REVIEWED.get(int(stars.tic[i])), tic=int(stars.tic[i]), sector=int(stars.sector[i]), day=round(at * CADENCE, 2), hours=round(hours, 1),
                              depth=round(depth, 6), radius=round(radius, 1), period=round(float(d0[j, k, 2]) * CADENCE, 3),

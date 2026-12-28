@@ -130,13 +130,18 @@ def main():
                 clean=versus(cp[0], cb[0], 0))
     sig = json.loads((ARTIFACTS / "signals.json").read_text()) if (ARTIFACTS / "signals.json").exists() else []
 
+    # which star fades, from blindspot.vet; optional, it needs the target pixels
+    vet = ARTIFACTS / "vet" / "real.json"
+    verdict = {(r["tic"], r["toi"]): r["verdict"] for r in json.loads(vet.read_text())} if vet.exists() else {}
+
     site = dict(head=head, rival=rival, signals=sig,
         net=write_net(net), base=base, cal=cal.tolist(), stars=meta, game=game_out,
         nulls={m: np.sort(d0[:, k, 0]).round(4).tolist() for k, m in enumerate(METHODS)},
         map=dict(p=P_EDGES, r=R_EDGES, alphas=ALPHAS, n=n.tolist(), frac=frac),
         byTransits=dict(groups=list(GROUPS), n=[int(np.sum(g)) for g in groups(e)[1:]], stat=by),
         real=[dict(tic=o["tic"], toi=o["toi"], role=o["role"], period=round(o["period"], 3), radius=round(o["radius"], 2), transits=o["transits"],
-                   far={m: round(o["far"][m], 4) for m in METHODS}, ok=o["located"]) for o in real],
+                   far={m: round(o["far"][m], 4) for m in METHODS}, ok=o["located"],
+                   **({"pixels": verdict[o["tic"], o["toi"]]} if (o["tic"], o["toi"]) in verdict else {})) for o in real],
         totals=dict(injections=len(e["star"]), stars=int(len(np.unique(e["star"])))))
     (OUT / "site.json").write_text(json.dumps(site, separators=(",", ":"), allow_nan=False))
     np.stack(curves).tofile(OUT / "curves.bin")

@@ -27,7 +27,8 @@
    "phase": 0.51,
    "first": 0.0041,
    "second": 0.0022,
-   "ctoi": true
+   "ctoi": true,
+   "pixels": "star"
   },
   "tic": 29986808,
   "sector": 1,
@@ -125,11 +126,12 @@
   "index": 1186,
   "orbit": null,
   "review": {
-   "period": 10.55,
-   "phase": 0.41,
-   "first": 0.0024,
-   "second": 0.0015,
-   "ctoi": false
+   "period": 10.4692,
+   "phase": 0.585,
+   "first": 0.0019,
+   "second": 0.0017,
+   "ctoi": false,
+   "source": 382437252
   },
   "tic": 382437243,
   "sector": 5,
@@ -141,7 +143,7 @@
   "sync": 2.3,
   "far": 0.0068,
   "tmag": 11.29,
-  "note": "binary"
+  "note": "neighbour"
  },
  {
   "index": 1889,

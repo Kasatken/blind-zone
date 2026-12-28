@@ -12,6 +12,10 @@ const span = (h: Head) => `${num(h.diffCi[0] * 100, 1)}…${num(h.diffCi[1] * 10
 
 export function story(site: Site): void {
   const ru = getLang() === "ru", { all, one, clean } = site.head, fp = site.real.filter((o) => o.role === "false_positive"), fpHit = fp.filter((o) => hit(o, NET)).length;
+  // second stage: a signal is dropped only when the pixels say that a neighbour fades
+  const pl = site.real.filter((o) => o.role === "planet"), off = (a: typeof fp) => a.filter((o) => o.pixels === "neighbour").length, dim = pl.filter((o) => o.pixels === "unclear").length;
+  const net1 = (a: typeof fp) => pct(a.filter((o) => hit(o, NET)).length / a.length), net2 = (a: typeof fp) => pct(a.filter((o) => hit(o, NET) && o.pixels !== "neighbour").length / a.length);
+  const vetted = site.real.some((o) => o.pixels);
   const { neptunes: ne, giants: gi } = site.head, line = (s: string) => `<p>${esc(s)}</p>`;
   $("#finding").innerHTML = (ru ? [
     `В среднем сеть нашла ${pct(all.net)} планет, а лучшие классические методы вместе ${pct(all.classic)}. Преимущество есть, но скромное: ${pts(all.diff)} пункта (95%: ${span(all)}), а на двух третях звёзд, которых мы не касались при настройке, ${pts(clean.diff)} (${span(clean)}).`,
@@ -28,14 +32,16 @@ export function story(site: Site): void {
   ]).map(line).join("");
 
   const notes: Record<string, string> = ru
-    ? { gap: "у края или разрыва данных", synchronous: "в тот же миг просели многие звёзды: виноват телескоп", binary: "похоже на двойную звезду", disturbed: "яркость рядом скачет: помеха или пятна на звезде", open: "простого объяснения не нашлось" }
-    : { gap: "next to a gap in the data", synchronous: "many stars dipped at once: the telescope did it", binary: "looks like a binary star", disturbed: "the light jumps nearby: interference or star spots", open: "no easy explanation found" };
+    ? { gap: "у края или разрыва данных", synchronous: "в тот же миг просели многие звёзды: виноват телескоп", binary: "похоже на двойную звезду", neighbour: "затмения у соседней звезды", disturbed: "яркость рядом скачет: помеха или пятна на звезде", open: "простого объяснения не нашлось" }
+    : { gap: "next to a gap in the data", synchronous: "many stars dipped at once: the telescope did it", binary: "looks like a binary star", neighbour: "a neighbouring star is eclipsing", disturbed: "the light jumps nearby: interference or star spots", open: "no easy explanation found" };
   const sig = [...site.signals].sort((a, b) => +(b.note === "open") - +(a.note === "open")), open = sig.filter((s) => s.note === "open").length;
   $("#hunt").innerHTML = sig.length ? `<h3>${esc(t("huntH"))}</h3><p>${esc(ru
     ? `Мы дали сети ${num(site.totals.stars)} звёзд, у которых планет никто не находил, и посмотрели на самые сильные срабатывания. Это не открытия: порог выбран так, что около 1% звёзд окажется здесь в любом случае. После проверок без объяснения осталось ${open} из ${sig.length}. Чтобы назвать такой сигнал кандидатом, нужны другие сектора и снимки соседних звёзд. Одну такую звезду, TIC 278636030, мы проверили по ещё двум месяцам наблюдений: провал не повторился.`
-    : `We gave the network ${num(site.totals.stars)} stars with no known planets and looked at its strongest alarms. These are not discoveries: the threshold puts about 1% of stars here whatever happens. After simple checks ${open} of ${sig.length} remain unexplained. Calling one a candidate would take other sectors and a look at neighbouring stars. We checked one of them, TIC 278636030, in two more months of data: the dip did not come back.`)}</p>${sig.filter((s) => s.review).map((s) => { const r = s.review!; return `<p><b>TIC ${s.tic}.</b> ${esc(ru
-      ? `Затмения каждые ${num(r.period, 2)} суток глубиной ${num(r.first * 100, 2)}%, а между ними вторые, ${num(r.second * 100, 2)}%. Планета почти не светит, и второго провала такой глубины не даёт, поэтому перед нами, скорее всего, две звезды. ${r.ctoi ? "Эту систему до нас уже заметили и внесли в ExoFOP: сеть нашла её сама." : "В каталогах TOI и двойных TESS её нет."}`
-      : `Eclipses every ${num(r.period, 2)} days, ${num(r.first * 100, 2)}% deep, with a second set of ${num(r.second * 100, 2)}% in between. A planet hardly shines and leaves no second dip like that, so these are most likely two stars. ${r.ctoi ? "Others had already spotted this system and listed it on ExoFOP; the network found it on its own." : "It is in neither the TOI list nor the TESS binary catalogue."}`)}</p>`; }).join("")}
+    : `We gave the network ${num(site.totals.stars)} stars with no known planets and looked at its strongest alarms. These are not discoveries: the threshold puts about 1% of stars here whatever happens. After simple checks ${open} of ${sig.length} remain unexplained. Calling one a candidate would take other sectors and a look at neighbouring stars. We checked one of them, TIC 278636030, in two more months of data: the dip did not come back.`)}</p>${sig.filter((s) => s.review).map((s) => { const r = s.review!; return `<p><b>TIC ${s.tic}.</b> ${esc(r.source ? (ru
+      ? `Провалы каждые ${num(r.period, 2)} суток настоящие, но звезда не та. Мы сравнили снимки во время затмения и до него: гаснет слабый сосед, TIC ${r.source}, а его свет попадает в те же пиксели. Соседа уже знали как двойную звезду.`
+      : `The dips every ${num(r.period, 2)} days are real, but they belong to another star. We compared images taken during and outside the eclipses: the light goes missing from a faint neighbour, TIC ${r.source}, whose glow spills into the same pixels. That neighbour was already known as a binary.`) : ru
+      ? `Затмения каждые ${num(r.period, 2)} суток глубиной ${num(r.first * 100, 2)}%, а между ними вторые, ${num(r.second * 100, 2)}%. Планета почти не светит, и второго провала такой глубины не даёт, поэтому перед нами, скорее всего, две звезды. ${r.ctoi ? "Эту систему до нас уже заметили и внесли в ExoFOP: сеть нашла её сама." : "В каталогах TOI и двойных TESS её нет."}${r.pixels === "star" ? " Мы проверили и снимки: свет пропадает у самой звезды, а не у соседа." : ""}`
+      : `Eclipses every ${num(r.period, 2)} days, ${num(r.first * 100, 2)}% deep, with a second set of ${num(r.second * 100, 2)}% in between. A planet hardly shines and leaves no second dip like that, so these are most likely two stars. ${r.ctoi ? "Others had already spotted this system and listed it on ExoFOP; the network found it on its own." : "It is in neither the TOI list nor the TESS binary catalogue."}${r.pixels === "star" ? " We checked the images too: the light goes missing from the star itself, not from a neighbour." : ""}`)}</p>`; }).join("")}
     <details class="table"><summary>${esc(t("asTable"))}</summary><div><table><thead><tr><th>TIC</th><th>${ru ? "Сектор" : "Sector"}</th><th>${ru ? "День" : "Day"}</th><th>${ru ? "Длится, ч" : "Lasts, h"}</th><th>${ru ? "Глубина" : "Depth"}</th><th>${ru ? "Что это может быть" : "What it may be"}</th></tr></thead><tbody>${sig.map((s) =>
       `<tr><td>${s.tic}</td><td>${s.sector}</td><td>${num(s.day, 1)}</td><td>${num(s.hours, 1)}</td><td>${num(s.depth * 100, 2)}%</td><td>${esc(notes[s.note])}</td></tr>`).join("")}</tbody></table></div></details>` : "";
 
@@ -49,7 +55,10 @@ export function story(site: Site): void {
       <li>Планета найдена, только если метод указал верное время.</li>
     </ol>
     <h3>Нейросеть</h3>
-    <p>Небольшая свёрточная сеть, 89 тысяч параметров. Звёзды разделены на три части, и каждую оценивает сеть, которая этих звёзд не видела. Здесь, в браузере, работает та же сеть: её вывод переписан на TypeScript и сверен с PyTorch тестами.</p>
+    <p>Небольшая свёрточная сеть, 89 тысяч параметров. Звёзды разделены на три части, и каждую оценивает сеть, которая этих звёзд не видела. Здесь, в браузере, работает та же сеть: её вывод переписан на TypeScript и сверен с PyTorch тестами.</p>${vetted ? `
+    <h3>Вторая ступень: чей это провал</h3>
+    <p>В один пиксель TESS попадает свет нескольких звёзд, и гаснуть может не та, на которую мы смотрим. Поэтому мы сравнили снимки во время затмения и рядом с ним и нашли место, откуда пропадает свет. Если это сосед, сигнал отсеивается. Так ушли ${off(fp)} из ${fp.length} известных ложных сигналов, а планет потеряно ${off(pl)} из ${pl.length}.</p>
+    <p>Одна сеть пропускала дальше ${net1(pl)} планет и ${net1(fp)} ложных сигналов. Вместе со снимками проходят ${net2(pl)} и ${net2(fp)}. Проверка сделана заранее, в браузере её нет.</p>` : ""}
     <h3>Чему нас научили ошибки</h3>
     <ul>
       <li>Первая очистка кривой смещалась у разрывов в данных и создавала ложные провалы. Тест на чистом шуме это поймал.</li>
@@ -58,7 +67,7 @@ export function story(site: Site): void {
     </ul>
     <h3>Чего этот проект не умеет</h3>
     <ul>
-      <li>Сеть ищет провалы, а не планеты. Из ${fp.length} известных ложных сигналов, в основном двойных звёзд, она отметила ${fpHit}. Отличать их от планет должна следующая ступень.</li>
+      <li>Сеть ищет провалы, а не планеты. Из ${fp.length} известных ложных сигналов, в основном двойных звёзд, она отметила ${fpHit}. ${vetted ? `Вторая ступень убирает те, где гаснет сосед, но двойную звезду на месте самой цели от планеты не отличит. А у ${dim} планет из ${pl.length} проверить снимки не удалось: чаще всего провал на них слишком слабый.` : "Отличать их от планет должна следующая ступень."}</li>
       <li>Транзиты добавлены в уже обработанные данные NASA, поэтому потери на самых первых шагах обработки не учтены.</li>
       <li>Звёзды яркие, данные — три сектора по 30 минут. Для слабых звёзд карта будет другой.</li>
       <li>Орбиты круговые, а доля найденных посчитана для планет, которые хотя бы раз прошли перед звездой.</li>
@@ -72,7 +81,10 @@ export function story(site: Site): void {
       <li>A planet counts as found only if the method points at the right time.</li>
     </ol>
     <h3>The network</h3>
-    <p>A small convolutional network with 89 thousand parameters. The stars are split three ways, and each part is judged by a network that never saw it. The same network runs here in your browser: its inference is rewritten in TypeScript and tested against PyTorch.</p>
+    <p>A small convolutional network with 89 thousand parameters. The stars are split three ways, and each part is judged by a network that never saw it. The same network runs here in your browser: its inference is rewritten in TypeScript and tested against PyTorch.</p>${vetted ? `
+    <h3>The second stage: whose dip is it?</h3>
+    <p>One TESS pixel collects light from several stars, and the one that fades may not be the one we are watching. So we compared images taken during and next to the eclipses and located the missing light. If it belongs to a neighbour, the signal is dropped. That removed ${off(fp)} of ${fp.length} known false positives and cost ${off(pl)} of ${pl.length} planets.</p>
+    <p>The network alone let through ${net1(pl)} of the planets and ${net1(fp)} of the false positives. With the images, ${net2(pl)} and ${net2(fp)} get through. This check was done in advance and does not run in your browser.</p>` : ""}
     <h3>What our mistakes taught us</h3>
     <ul>
       <li>The first cleaning step was biased next to gaps in the data and made false dips. A test on pure noise caught it.</li>
@@ -81,7 +93,7 @@ export function story(site: Site): void {
     </ul>
     <h3>What it cannot do</h3>
     <ul>
-      <li>The network finds dips, not planets. Of ${fp.length} known false positives, mostly binary stars, it flagged ${fpHit}. Telling them apart is the job of a next stage.</li>
+      <li>The network finds dips, not planets. Of ${fp.length} known false positives, mostly binary stars, it flagged ${fpHit}. ${vetted ? `The second stage removes those where a neighbour fades, but it cannot tell a planet from a binary sitting on the target itself. For ${dim} of ${pl.length} planets the images gave no answer, mostly because the dip is too faint in them.` : "Telling them apart is the job of a next stage."}</li>
       <li>Transits are added to light already processed by NASA, so losses in the very first processing steps are not counted.</li>
       <li>The stars are bright and the data are three sectors at 30 minutes. For faint stars the map will differ.</li>
       <li>Orbits are circular, and the shares are for planets that crossed their star at least once.</li>

@@ -1,7 +1,7 @@
-"""Refresh the results block of README.md from web/public/data/site.json."""
+"""Refresh the results block of README.md from web/public/data/site.json, and the pixel check from artifacts/vet."""
 import json, re
 
-from .config import ROOT
+from .config import ARTIFACTS, ROOT
 
 
 def main():
@@ -24,7 +24,15 @@ def main():
         f"| Известные планеты | {len(real['planet'])} | {hit('planet', 'neural')} | {hit('planet', 'bls')} | {hit('planet', 'single')} |",
         f"| Известные ложные сигналы | {len(real['false_positive'])} | {hit('false_positive', 'neural')} | {hit('false_positive', 'bls')} | {hit('false_positive', 'single')} |"])
     p = ROOT / "README.md"
-    p.write_text(re.sub(r"(<!-- results -->\n).*?(\n<!-- /results -->)", lambda m: m[1] + block + m[2], p.read_text(), flags=re.S))
+    text, n = re.subn(r"<!-- results -->.*?<!-- /results -->", lambda m: f"<!-- results -->\n{block}\n<!-- /results -->", p.read_text(), flags=re.S)
+    if n != 1:
+        raise SystemExit(f"README.md: expected one results block, found {n}")
+    table = ARTIFACTS / "vet" / "table.md"
+    if table.exists():
+        text, n = re.subn(r"<!-- pixels -->.*?<!-- /pixels -->", lambda m: f"<!-- pixels -->\n{table.read_text().strip()}\n<!-- /pixels -->", text, flags=re.S)
+        if n != 1:
+            raise SystemExit(f"README.md: expected one pixels block, found {n}")
+    p.write_text(text)
     print(block)
 
 
