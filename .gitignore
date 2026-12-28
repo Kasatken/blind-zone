@@ -2,6 +2,9 @@
 /data/
 /cache/
 /spirals/data/
+/artifacts/compare/*.npz
+/artifacts/compare/*.pt
+/artifacts/compare/real_*.json
 __pycache__/
 .pytest_cache/
 node_modules/

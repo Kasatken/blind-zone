@@ -16,6 +16,9 @@ from .synth import FOLDS, Stars
 
 def measure(x, sigma, centre):
     """Depth (fraction), width (hours) and one-sided gap flag of the dip nearest a cadence."""
+    x = x.copy(); lost = np.isnan(x)
+    for j in np.flatnonzero(lost[1:-1] & ~lost[:-2] & ~lost[2:]) + 1:           # one lost point must not cut a dip in two
+        x[j] = (x[j - 1] + x[j + 1]) / 2
     a, b = max(0, centre - 4), min(len(x), centre + 5)
     if np.isnan(x[a:b]).all():
         return centre, 0.0, 0.0, True, False

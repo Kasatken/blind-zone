@@ -70,9 +70,19 @@ def count_transits(flux, t0, period, dur):
     return seen
 
 
+@njit(cache=True)
+def squash(x):
+    """Dips beyond 6 sigma are compressed, never cut: a deeper dip must always look deeper. The first networks saw
+    everything below -12 as the same -12 and stopped gaining confidence with the size of the planet."""
+    return min(x, 5.0) if x > -6 else -6 - 4 * np.log1p((-x - 6) / 4)
+
+
 @njit(parallel=True, nogil=True, cache=True)
-def make_batch(flux, params, flip):
-    """Inject (when period > 0), detrend. Returns network features, labels and residuals."""
+def make_batch(flux, params, flip, cut=False):
+    """Inject (when period > 0), detrend. Returns network features, labels and residuals.
+
+    `cut`: the old input, clipped at -12 sigma; only for comparison with the first networks.
+    """
     m, n = flux.shape
     feats = np.zeros((m, 3, n), np.float32)
     label = np.zeros((m, n), np.float32)
@@ -89,7 +99,7 @@ def make_batch(flux, params, flip):
         resid[i] = x
         for j in range(n):
             if not np.isnan(x[j]):
-                feats[i, 0, j] = min(max(x[j], -12.0), 5.0) / 3
+                feats[i, 0, j] = (min(max(x[j], -12.0), 5.0) if cut else squash(x[j])) / 3
                 feats[i, 1, j] = 1
                 feats[i, 2, j] = np.arcsinh((trend[j] - 1) / sigma) / 3
             else:
@@ -112,6 +122,17 @@ def draw_planet(rng, stars, i, sigma, pmin=0.5, pmax=60.0):
             rp = float(np.clip(np.sqrt(depth) * stars.rad[i] / R_EARTH, 0.6, 18))
         else:
             rp = np.exp(rng.uniform(np.log(0.8), np.log(16)))
+        p = params_for(stars, i, t0, period, rp, b, rng.normal(0, 0.05))
+        if p[P_DUR] > 0 and count_transits(stars.flux[i], t0, period, p[P_DUR]) >= 1:
+            return p
+    return np.zeros(9)
+
+
+def draw_giant(rng, stars, i):
+    """Big planets that cross the star once or twice while we look: rare among the others, and easy to distrust."""
+    for _ in range(100):
+        period = np.exp(rng.uniform(np.log(12), np.log(60)))
+        rp, b, t0 = np.exp(rng.uniform(np.log(4.5), np.log(17))), rng.uniform(0, 1.0), rng.uniform(0, min(period, N_CADENCES * CADENCE))
         p = params_for(stars, i, t0, period, rp, b, rng.normal(0, 0.05))
         if p[P_DUR] > 0 and count_transits(stars.flux[i], t0, period, p[P_DUR]) >= 1:
             return p
