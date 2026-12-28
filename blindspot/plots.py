@@ -5,7 +5,7 @@ from .config import ARTIFACTS, ROOT
 
 BATCH = 64
 W, H, LEFT, RIGHT, TOP, BOTTOM = 860, 390, 64, 150, 38, 56
-X_MAX, Y_MIN, Y_MAX = 125, 0.83, 0.90          # thousands of examples; ROC AUC
+X_MAX, Y_MIN, Y_MAX = 125, 0.83, 0.92          # thousands of examples; ROC AUC
 SHADES = ("#3355d1", "#23264f", "#7384d6")     # one hue family: every line is the same network
 
 
@@ -21,7 +21,7 @@ def main():
            "<style>text{font:15px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;fill:#565c7e}"
            ".s{fill:#23264f;font-weight:600}</style>",
            f'<rect width="{W}" height="{H}" rx="6" fill="#f5f8f8"/>']
-    for i in range(4):
+    for i in range(5):
         v = 0.84 + 0.02 * i
         out.append(f'<line x1="{LEFT}" x2="{W - RIGHT}" y1="{y(v):.1f}" y2="{y(v):.1f}" stroke="#c3cdd0"/>'
                    f'<text x="{LEFT - 10}" y="{y(v) + 5:.1f}" text-anchor="end">{comma(v, 2)}</text>')

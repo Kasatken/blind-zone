@@ -136,7 +136,10 @@ def main():
     form = ARTIFACTS / "shape" / "real.json"               # planet or two stars, from blindspot.shapenet; optional too
     shape = {(r["tic"], r["toi"]): r["shape"] for r in json.loads(form.read_text())} if form.exists() else {}
 
-    site = dict(head=head, rival=rival, signals=sig,
+    # the repaired number of planets (blindspot.count) and what the new recipe changed (blindspot.compare)
+    more = {k: json.loads(p.read_text()) for k, p in dict(count=ARTIFACTS / "count.json", recipes=ARTIFACTS / "compare" / "result.json").items() if p.exists()}
+
+    site = dict(**more, head=head, rival=rival, signals=sig,
         net=write_net(net), base=base, cal=cal.tolist(), stars=meta, game=game_out,
         nulls={m: np.sort(d0[:, k, 0]).round(4).tolist() for k, m in enumerate(METHODS)},
         map=dict(p=P_EDGES, r=R_EDGES, alphas=ALPHAS, n=n.tolist(), frac=frac),

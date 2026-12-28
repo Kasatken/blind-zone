@@ -128,12 +128,15 @@ export function detrend(flux: ArrayLike<number>): Detrended {
   return { resid: r.map((v) => v / sigma), trend, sigma };
 }
 
-/** Network input: clipped residual, data mask, compressed trend. Layout [channel][time]. */
+/** Dips beyond 6 sigma are compressed, never cut: a deeper dip must always look deeper. */
+export const squash = (x: number) => (x > -6 ? Math.min(x, 5) : -6 - 4 * Math.log1p((-x - 6) / 4));
+
+/** Network input: compressed residual, data mask, compressed trend. Layout [channel][time]. */
 export function features({ resid, trend, sigma }: Detrended): Float32Array {
   const n = resid.length, out = new Float32Array(3 * n);
   for (let j = 0; j < n; j++) {
     if (Number.isNaN(resid[j])) continue;
-    out[j] = Math.min(Math.max(resid[j], -12), 5) / 3;
+    out[j] = squash(resid[j]) / 3;
     out[n + j] = 1;
     out[2 * n + j] = Math.asinh((trend[j] - 1) / sigma) / 3;
   }

@@ -12,6 +12,11 @@ export interface RealObject {
   shape?: "planet" | "binary" | "unclear"; // third stage: whose dip has this shape
 }
 export interface Signal { review: { period: number; phase: number; first: number; second: number; ctoi: boolean; source?: number; pixels?: "star"; shape?: "binary" } | null; tic: number; sector: number; day: number; hours: number; depth: number; radius: number; period: number; far: number; tmag: number; note: "gap" | "synchronous" | "binary" | "neighbour" | "open" | "disturbed" }
+export interface Count {
+  rehearsal: { size: string; usable: number; hidden: number; found: number; repaired: number | null; true: number | null; covered: number | null }[];
+  sky: { stars: number; classes: Record<string, { found: number; really: number; per_100: number; interval: [number, number] }> };
+}
+export type Recipes = Record<string, Record<string, { neural: number; classic: number; gain: [number, number, number] }>>;
 export type MapKey = Method | "both"; // both: network and classics sharing one false-alarm budget
 export interface Head { both: number; bothGain: [number, number]; net: number; classic: number; netCi: [number, number]; classicCi: [number, number]; diff: number; diffCi: [number, number] }
 export interface Site {
@@ -22,6 +27,7 @@ export interface Site {
   byTransits: { groups: string[]; n: number[]; stat: Record<Method, [number, number, number][][]> };
   real: RealObject[]; signals: Signal[]; rival: Method[]; head: Record<"all" | "one" | "many" | "clean" | "neptunes" | "giants", Head>;
   totals: { injections: number; stars: number };
+  count?: Count; recipes?: Recipes;
 }
 export interface Loaded { site: Site; curves: Float32Array }
 
